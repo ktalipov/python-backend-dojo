@@ -42,3 +42,13 @@ async def get_book_by_title(book_title):
     for book in BOOKS:
         if book["title"].casefold() == book_title.casefold():
             return book
+
+
+@app.get("/books/")
+async def get_book_by_query(category: str):
+    books_to_return = []
+    for book in BOOKS:
+        print(book["category"])
+        if book["category"].casefold() == category.casefold():
+            books_to_return.append(book)
+    return books_to_return
