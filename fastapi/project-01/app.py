@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Body
 
 app = FastAPI()
 
@@ -45,10 +45,9 @@ async def get_book_by_title(book_title):
 
 
 @app.get("/books/")
-async def get_book_by_query(category: str):
+async def get_books_by_category(category: str):
     books_to_return = []
     for book in BOOKS:
-        print(book["category"])
         if book["category"].casefold() == category.casefold():
             books_to_return.append(book)
     return books_to_return
@@ -64,3 +63,9 @@ async def get_books_by_author_and_category(book_author: str, category: str):
         ):
             books_to_return.append(book)
     return books_to_return
+
+
+@app.post("/books/create_book")
+async def create_book(new_book=Body()):
+    BOOKS.append(new_book)
+    return new_book
