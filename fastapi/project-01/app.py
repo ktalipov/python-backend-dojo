@@ -1,0 +1,37 @@
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
+BOOKS = [
+    {
+        "title": "A Brief History of Time",
+        "author": "Stephen Hawking",
+        "category": "science",
+    },
+    {
+        "title": "The Selfish Gene",
+        "author": "Richard Dawkins",
+        "category": "science",
+    },
+    {
+        "title": "Sapiens",
+        "author": "Yuval Noah Harari",
+        "category": "history",
+    },
+    {
+        "title": "How Not to Be Wrong",
+        "author": "Jordan Ellenberg",
+        "category": "math",
+    },
+    {
+        "title": "The Code Book",
+        "author": "Simon Singh",
+        "category": "math",
+    },
+]
+
+
+@app.get("/books")
+async def get_books():
+    return BOOKS
