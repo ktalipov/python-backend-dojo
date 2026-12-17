@@ -35,3 +35,10 @@ BOOKS = [
 @app.get("/books")
 async def get_books():
     return BOOKS
+
+
+@app.get("/books/{book_title}")
+async def get_book_by_title(book_title):
+    for book in BOOKS:
+        if book["title"].casefold() == book_title.casefold():
+            return book
