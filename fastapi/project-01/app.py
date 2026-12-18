@@ -44,11 +44,20 @@ async def get_book_by_title(book_title):
             return book
 
 
-@app.get("/books/")
+@app.get("/books/category/")
 async def get_books_by_category(category: str):
     books_to_return = []
     for book in BOOKS:
         if book["category"].casefold() == category.casefold():
+            books_to_return.append(book)
+    return books_to_return
+
+
+@app.get("/books/author/")
+async def get_books_by_author(author: str):
+    books_to_return = []
+    for book in BOOKS:
+        if book["author"].casefold() == author.casefold():
             books_to_return.append(book)
     return books_to_return
 
