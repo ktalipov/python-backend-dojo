@@ -69,3 +69,11 @@ async def get_books_by_author_and_category(book_author: str, category: str):
 async def create_book(new_book=Body()):
     BOOKS.append(new_book)
     return new_book
+
+
+@app.put("/books/update_book")
+async def update_book(updated_book=Body()):
+    for i in range(len(BOOKS)):
+        if BOOKS[i]["title"].casefold() == updated_book["title"].casefold():
+            BOOKS[i] = updated_book
+    return updated_book
