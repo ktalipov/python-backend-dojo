@@ -1,6 +1,6 @@
 # Project 01 — Book API with FastAPI
 
-This small API lets you browse, add, update, and delete books. All eight routes live in [app.py](app.py). The app starts with five books in a Python list called `BOOKS`. Restarting the server resets the list, including when you save a code change with automatic reload enabled.
+This small API lets you browse, add, update, and delete books. All eight routes live in [book1.py](book1.py). The app starts with five books in a Python list called `BOOKS`. Restarting the server resets the list, including when you save a code change with automatic reload enabled.
 
 ## Run the app
 
@@ -21,10 +21,10 @@ python -m pip install fastapi uvicorn
 Start the development server.
 
 ```bash
-python -m uvicorn app:app --reload
+python -m uvicorn book1:app --reload
 ```
 
-In `app:app`, the first `app` refers to the file `app.py`. The second refers to the variable created by `app = FastAPI()`.
+In `book1:app`, `book1` refers to the file `book1.py`. `app` refers to the variable created by `app = FastAPI()`.
 
 Open [Swagger UI](http://127.0.0.1:8000/docs), expand **GET /books**, click **Try it out**, then **Execute**. You should see a JSON array of five books. Press Ctrl+C in the terminal to stop the server.
 
@@ -53,7 +53,7 @@ Try this request in a second terminal while the server is running.
 curl 'http://127.0.0.1:8000/books/author/Simon%20Singh?category=math'
 ```
 
-Find the matching route in [app.py](app.py).
+Find the matching route in [book1.py](book1.py).
 
 ```python
 @app.get("/books/author/{book_author}")
