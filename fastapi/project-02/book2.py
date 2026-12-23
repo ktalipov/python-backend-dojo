@@ -89,6 +89,15 @@ def get_book_by_id(book_id: int):
             return book
 
 
+@app.get("/books/")
+def get_books_by_rating(book_rating: int):
+    books_to_return = []
+    for book in BOOKS:
+        if book.rating == book_rating:
+            books_to_return.append(book)
+    return books_to_return
+
+
 @app.post("/create-book")
 def create_book(book_request: BookRequest):
     new_book = Book(**book_request.model_dump())
